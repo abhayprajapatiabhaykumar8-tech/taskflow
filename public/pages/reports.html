@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="/js/theme.js"></script>
+  <title>Reports · TaskFlow</title>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <div><h1>Reports</h1><p>Completion trends and team productivity.</p></div>
+          <div class="inline-actions">
+            <select class="input" id="months" aria-label="Time range">
+              <option value="3">Last 3 months</option>
+              <option value="6" selected>Last 6 months</option>
+              <option value="12">Last 12 months</option>
+            </select>
+            <button class="btn" id="exportBtn">Export CSV</button>
+          </div>
+        </div>
+        <div class="stats" id="stats"></div>
+        <p class="muted" id="chartNote"></p>
+        <div class="charts">
+          <div class="card"><h2>Tasks created vs completed</h2><div class="chart-box"><canvas id="monthlyChart"></canvas></div></div>
+          <div class="card"><h2>Team productivity</h2><div class="chart-box"><canvas id="teamChart"></canvas></div>
+            <p class="muted" id="teamNote"></p></div>
+          <div class="card"><h2>Tasks by priority</h2><div class="chart-box"><canvas id="priorityChart"></canvas></div></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="/js/reports.js"></script>
+</body>
+</html>

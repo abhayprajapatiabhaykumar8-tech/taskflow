@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="/js/theme.js"></script>
+  <title>Team · TaskFlow</title>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <div><h1>Team</h1><p>People, roles and permissions.</p></div>
+          <button class="btn hidden" id="addBtn">+ Add member</button>
+        </div>
+        <p class="muted" id="teamNote" style="margin-bottom:14px"></p>
+        <div id="teamArea"></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="memberModal">
+    <div class="modal">
+      <div class="modal-head"><h2>Add team member</h2>
+        <button class="icon-btn" id="closeX" type="button" aria-label="Close">✕</button></div>
+      <div class="note">Create the account here, then share the email and temporary password with the person.</div>
+      <div id="formError" class="form-error hidden"></div>
+      <form id="memberForm" novalidate>
+        <div class="field"><label for="name">Full name</label><input class="input" id="name" required /></div>
+        <div class="field"><label for="email">Email</label><input class="input" id="email" type="email" required /></div>
+        <div class="row">
+          <div class="field"><label for="password">Temporary password</label>
+            <input class="input" id="password" type="text" autocomplete="off" required /></div>
+          <div class="field"><label for="role">Role</label>
+            <select class="input" id="role">
+              <option value="developer">Developer</option><option value="manager">Manager</option><option value="admin">Admin</option>
+            </select></div>
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" id="cancelBtn" type="button">Cancel</button>
+          <button class="btn" id="saveBtn" type="submit">Add member</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/team.js"></script>
+</body>
+</html>

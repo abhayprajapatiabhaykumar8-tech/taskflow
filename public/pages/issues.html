@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="/js/theme.js"></script>
+  <title>Issues · TaskFlow</title>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <div><h1>Issues</h1><p>Report bugs, assign them and track them to resolution.</p></div>
+          <button class="btn" id="newBtn">+ Report issue</button>
+        </div>
+        <div class="toolbar">
+          <input class="input" id="search" type="search" placeholder="Search issues..." />
+          <select class="input" id="projectFilter"><option value="">All projects</option></select>
+          <select class="input" id="statusFilter">
+            <option value="">All statuses</option>
+            <option value="open">Open</option><option value="in_progress">In Progress</option>
+            <option value="resolved">Resolved</option><option value="closed">Closed</option>
+          </select>
+          <select class="input" id="priorityFilter">
+            <option value="">All priorities</option>
+            <option value="urgent">Urgent</option><option value="high">High</option>
+            <option value="medium">Medium</option><option value="low">Low</option>
+          </select>
+          <select class="input" id="assigneeFilter">
+            <option value="">All issues</option><option value="me">Assigned to me</option>
+          </select>
+        </div>
+        <div id="issueArea"></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="issueModal">
+    <div class="modal">
+      <div class="modal-head"><h2 id="formTitle">Report an issue</h2>
+        <button class="icon-btn" id="closeX" type="button" aria-label="Close">✕</button></div>
+      <div id="formError" class="form-error hidden"></div>
+      <form id="issueForm" novalidate>
+        <div class="field"><label for="title">Title</label><input class="input" id="title" maxlength="120" required /></div>
+        <div class="field"><label for="description">Description</label>
+          <textarea class="input" id="description" maxlength="3000" placeholder="What happened? What did you expect?"></textarea></div>
+        <div class="row">
+          <div class="field"><label for="project">Project</label><select class="input" id="project"></select></div>
+          <div class="field"><label for="assignee">Assign to</label><select class="input" id="assignee"></select></div>
+        </div>
+        <div class="field"><label for="priority">Priority</label>
+          <select class="input" id="priority">
+            <option value="low">Low</option><option value="medium" selected>Medium</option>
+            <option value="high">High</option><option value="urgent">Urgent</option>
+          </select></div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" id="cancelBtn" type="button">Cancel</button>
+          <button class="btn" id="saveBtn" type="submit">Save issue</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal wide" id="detailBody"></div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/issues.js"></script>
+</body>
+</html>

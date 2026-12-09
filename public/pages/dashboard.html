@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="/js/theme.js"></script>
+  <title>Dashboard · TaskFlow</title>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <div><h1>Dashboard</h1><p>A live overview of your projects, tasks and issues.</p></div>
+          <a class="btn" href="/pages/projects.html">View projects</a>
+        </div>
+        <div class="stats" id="stats"></div>
+        <div class="charts">
+          <div class="card"><h2>Tasks by status</h2>
+            <div class="chart-box"><canvas id="statusChart"></canvas></div>
+            <p class="muted" id="statusNote"></p></div>
+          <div class="card"><h2>Project progress</h2>
+            <div class="chart-box"><canvas id="progressChart"></canvas></div>
+            <p class="muted" id="progressNote"></p></div>
+        </div>
+        <div class="card"><h2>Recent activity</h2><ul class="activity-list" id="activity"></ul></div>
+      </main>
+    </div>
+  </div>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

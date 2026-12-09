@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/style.css" />
+  <script src="/js/theme.js"></script>
+  <title>Board · TaskFlow</title>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar"></aside>
+    <div class="main">
+      <header class="topbar" id="topbar"></header>
+      <main class="content">
+        <div class="page-head">
+          <div>
+            <h1>Kanban board</h1>
+            <p>Drag cards between columns to update their status.</p>
+          </div>
+          <button class="btn" id="newBtn">+ New task</button>
+        </div>
+
+        <div class="toolbar">
+          <select class="input" id="projectSelect" aria-label="Project"></select>
+        </div>
+
+        <div id="boardArea"></div>
+      </main>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="addModal">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="addTitle">New task</h2>
+        <button class="icon-btn" id="closeX" type="button" aria-label="Close">✕</button>
+      </div>
+      <div id="formError" class="form-error hidden"></div>
+      <form id="addForm" novalidate>
+        <div class="field">
+          <label for="title">Title</label>
+          <input class="input" id="title" maxlength="120" required />
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="assignee">Assignee</label>
+            <select class="input" id="assignee"></select>
+          </div>
+          <div class="field">
+            <label for="priority">Priority</label>
+            <select class="input" id="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+              <option value="urgent">Urgent</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="dueDate">Due date</label>
+          <input class="input" id="dueDate" type="date" />
+        </div>
+        <div class="modal-foot">
+          <button class="btn btn-ghost" id="cancelBtn" type="button">Cancel</button>
+          <button class="btn" id="saveBtn" type="submit">Add task</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/kanban.js"></script>
+</body>
+</html>

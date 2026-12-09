@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>TaskFlow</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script>
+    // Send visitors to the right page
+    location.replace(localStorage.getItem('token') ? '/pages/dashboard.html' : '/pages/login.html');
+  </script>
+</head>
+<body></body>
+</html>
